@@ -19,5 +19,17 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Run repository regression tests
+          cache: pnpm
+          cache-dependency-path: source/pnpm-lock.yaml
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.4.1
+      - name: Run medical content regression tests
         run: node --test tests/medical-content.test.js
+      - name: Install source dependencies
+        run: pnpm install --frozen-lockfile
+        working-directory: source
+      - name: Type-check the React application
+        run: pnpm check
+        working-directory: source
