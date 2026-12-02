@@ -21,6 +21,7 @@ export type Article = {
   body: Localized[];
   observe: Localized[];
   care: Localized;
+  references: { title: Localized; url: string }[];
 };
 
 export const articles: Article[] = [
@@ -33,15 +34,20 @@ export const articles: Article[] = [
     description: { en: "Kidney stones may cause severe side or back pain and can sometimes be associated with blood in urine. This guide explains the context without treating color as a diagnosis.", ar: "قد تسبب حصى الكلى ألماً شديداً في الخاصرة أو الظهر وقد ترتبط أحياناً بوجود دم في البول. يشرح هذا الدليل السياق دون اعتبار اللون تشخيصاً." },
     readingTime: { en: "4 min read", ar: "قراءة ٤ دقائق" },
     body: [
-      { en: "A stone can irritate the urinary tract as it moves. Urine may look pink, red, or brown when blood is present, but food, medicines, and other conditions may also alter the appearance.", ar: "قد تهيّج الحصاة المسالك البولية أثناء تحركها. وقد يبدو البول وردياً أو أحمر أو بنياً عند وجود دم، لكن الطعام والأدوية وحالات أخرى قد تغيّر المظهر أيضاً." },
-      { en: "Color is only one observation. Sudden or severe flank pain, vomiting, fever, trouble passing urine, or visible blood are more useful reasons to seek prompt clinical assessment.", ar: "اللون ملاحظة واحدة فقط. الألم المفاجئ أو الشديد في الخاصرة، والقيء، والحمى، وصعوبة التبول، أو الدم المرئي هي أسباب أهم لطلب التقييم الطبي بسرعة." },
+      { en: "A kidney stone can cause sharp pain in the back, side, lower abdomen, or groin as it moves through the urinary tract. Blood from irritation may make urine look pink, red, or brown, but foods, medicines, and other conditions can also change its appearance.", ar: "قد تسبب حصاة الكلى ألماً حاداً في الظهر أو الخاصرة أو أسفل البطن أو الأربية أثناء تحركها في المسالك البولية. وقد يجعل النزف الناتج عن تهيج المسالك البول وردياً أو أحمر أو بنياً، لكن الطعام والأدوية وحالات أخرى قد تغير المظهر أيضاً." },
+      { en: "Urine color cannot confirm a stone. A clinician may use the symptom history, urinalysis, blood tests, and imaging to assess the cause. Fever or chills with suspected stone pain, repeated vomiting, or inability to pass urine needs urgent assessment because infection or blockage may be present.", ar: "لا يؤكد لون البول وجود حصاة. قد يستخدم المختص التاريخ المرضي وتحليل البول وفحوص الدم والتصوير لتقييم السبب. تستدعي الحمى أو القشعريرة مع ألم يُشتبه أنه بسبب حصاة، أو القيء المتكرر، أو عدم القدرة على التبول تقييماً عاجلاً لاحتمال وجود عدوى أو انسداد." },
     ],
     observe: [
       { en: "A new pink, red, or brown appearance", ar: "مظهر وردي أو أحمر أو بني جديد" },
       { en: "One-sided back or side pain", ar: "ألم في جانب واحد من الظهر أو الخاصرة" },
       { en: "Nausea or difficulty passing urine", ar: "غثيان أو صعوبة في إخراج البول" },
     ],
-    care: { en: "Seek urgent care for severe pain, fever, inability to urinate, or visible blood without a clear temporary explanation.", ar: "اطلب رعاية عاجلة عند ألم شديد أو حمى أو عدم القدرة على التبول أو دم مرئي دون تفسير مؤقت واضح." },
+    care: { en: "Seek urgent medical assessment for severe or worsening flank pain, fever or chills, repeated vomiting, difficulty or inability to pass urine, or visible blood. Fever with possible urinary obstruction is especially urgent.", ar: "اطلب تقييماً طبياً عاجلاً عند ألم الخاصرة الشديد أو المتفاقم، أو الحمى أو القشعريرة، أو القيء المتكرر، أو صعوبة التبول أو تعذره، أو ظهور دم مرئي. وتكون الحمى مع احتمال انسداد المسالك حالة تستدعي استعجالاً خاصاً." },
+    references: [
+      { title: { en: "Kidney stones: symptoms and causes", ar: "أعراض حصى الكلى وأسبابها" }, url: "https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/symptoms-causes" },
+      { title: { en: "Diagnosis of kidney stones", ar: "تشخيص حصى الكلى" }, url: "https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/diagnosis" },
+      { title: { en: "Urine color", ar: "لون البول" }, url: "https://www.mayoclinic.org/diseases-conditions/urine-color/symptoms-causes/syc-20367333" },
+    ],
   },
   {
     slug: "blood-in-urine-hematuria",
@@ -52,15 +58,19 @@ export const articles: Article[] = [
     description: { en: "Blood in urine is called hematuria. It may be visible or only found in testing, and it can have several possible causes that need clinical context.", ar: "يسمى وجود الدم في البول بالبيلة الدموية. قد يكون مرئياً أو يُكتشف فقط بالفحص، وله أسباب محتملة متعددة تحتاج إلى سياق سريري." },
     readingTime: { en: "5 min read", ar: "قراءة ٥ دقائق" },
     body: [
-      { en: "Some foods, such as beets, can temporarily change urine color. However, visible blood or a persistent red-brown change should not be self-diagnosed from a chart.", ar: "قد تغير بعض الأطعمة، مثل الشمندر، لون البول مؤقتاً. لكن الدم المرئي أو التغير الأحمر-البني المستمر لا ينبغي تشخيصه ذاتياً بالاعتماد على مخطط." },
-      { en: "Urinary tract infections and stones can be associated with blood in urine, but a clinician may need a history, examination, and urine testing to understand the cause.", ar: "قد ترتبط التهابات المسالك وحصوات الكلى بوجود دم في البول، لكن الطبيب قد يحتاج إلى تاريخ مرضي وفحص وتحليل بول لفهم السبب." },
+      { en: "Blood in urine is called hematuria. It may be visible as pink, red, or brown urine, or found only on a urine test. Possible causes include infection, stones, vigorous exercise, medicines, and kidney, bladder, or prostate conditions. Color alone cannot identify the cause; some foods and medicines can also mimic blood-related color changes.", ar: "يسمى وجود الدم في البول بالبيلة الدموية. وقد يظهر على شكل بول وردي أو أحمر أو بني، أو لا يُكتشف إلا بتحليل البول. تشمل الأسباب المحتملة العدوى والحصوات والتمارين الشاقة وبعض الأدوية وحالات الكلى أو المثانة أو البروستاتا. لا يحدد اللون وحده السبب؛ كما قد تحاكي بعض الأطعمة والأدوية تغيرات اللون المرتبطة بالدم." },
+      { en: "Visible blood should be discussed with a healthcare professional even if it happens once, is painless, or disappears. Assessment may include medical history, examination, urinalysis, and—depending on the findings—blood tests or imaging. Microscopic blood may not change urine color at all.", ar: "ينبغي مناقشة الدم المرئي في البول مع مختص صحي حتى لو ظهر مرة واحدة أو دون ألم أو اختفى. وقد يشمل التقييم التاريخ المرضي والفحص وتحليل البول، وربما فحوص الدم أو التصوير بحسب النتائج. أما الدم المجهري فقد لا يغير لون البول إطلاقاً." },
     ],
     observe: [
       { en: "Pink, red, cola-colored, or visibly bloody urine", ar: "بول وردي أو أحمر أو بلون الكولا أو دموي بوضوح" },
       { en: "Burning, pain, fever, or a new urinary symptom", ar: "حرقان أو ألم أو حمى أو عرض بولي جديد" },
       { en: "A color change that continues after a possible food trigger has passed", ar: "تغير لون يستمر بعد زوال أثر طعام محتمل" },
     ],
-    care: { en: "Contact a healthcare professional about blood in urine. Seek urgent help if it occurs with severe pain, fever, faintness, or an inability to urinate.", ar: "تواصل مع مختص صحي عند وجود دم في البول. اطلب مساعدة عاجلة إذا ترافق مع ألم شديد أو حمى أو دوخة أو عدم القدرة على التبول." },
+    care: { en: "Contact a healthcare professional promptly about any visible blood in urine, including a first episode or painless bleeding. Seek emergency care for heavy bleeding or clots with difficulty urinating, inability to pass urine, faintness, severe pain, or fever.", ar: "تواصل سريعاً مع مختص صحي عند ظهور دم مرئي في البول، حتى في المرة الأولى أو عند غياب الألم. اطلب رعاية طارئة عند النزف الغزير أو الجلطات المصحوبة بصعوبة التبول، أو تعذر إخراج البول، أو الإغماء أو الدوار الشديد، أو الألم الشديد أو الحمى." },
+    references: [
+      { title: { en: "Hematuria (blood in the urine)", ar: "البيلة الدموية (الدم في البول)" }, url: "https://www.niddk.nih.gov/health-information/urologic-diseases/hematuria-blood-urine" },
+      { title: { en: "Urine color: symptoms and causes", ar: "لون البول: الأعراض والأسباب" }, url: "https://www.mayoclinic.org/diseases-conditions/urine-color/symptoms-causes/syc-20367333" },
+    ],
   },
   {
     slug: "chronic-kidney-disease-urine-signs",
@@ -71,15 +81,20 @@ export const articles: Article[] = [
     description: { en: "Chronic kidney disease may develop with few early symptoms. Urine color alone cannot identify it; routine assessment is based on the broader clinical picture and tests.", ar: "قد يتطور مرض الكلى المزمن مع أعراض قليلة في البداية. لا يمكن للون البول وحده تحديده؛ ويعتمد التقييم على الصورة السريرية الأوسع والفحوص." },
     readingTime: { en: "5 min read", ar: "قراءة ٥ دقائق" },
     body: [
-      { en: "Changes in urine frequency, persistent foaming, swelling, or blood may be noticed by some people, but they are not specific to chronic kidney disease.", ar: "قد يلاحظ بعض الأشخاص تغير تواتر البول أو رغوة مستمرة أو تورماً أو دماً، لكنها ليست علامات خاصة بمرض الكلى المزمن وحده." },
-      { en: "Kidney health is usually assessed through blood and urine tests interpreted alongside medical history. If you have diabetes, high blood pressure, or a family history of kidney disease, routine care matters.", ar: "تُقيَّم صحة الكلى عادةً عبر تحاليل الدم والبول مع التاريخ الصحي. إذا كنت مصاباً بالسكري أو ارتفاع الضغط أو لديك تاريخ عائلي لأمراض الكلى، فالمتابعة الدورية مهمة." },
+      { en: "Chronic kidney disease (CKD) often causes no symptoms in its early stages. Urine color, foam, swelling, or changes in urination cannot diagnose CKD on their own; many people discover it through testing, especially when they have risk factors such as diabetes, high blood pressure, cardiovascular disease, or a family history of kidney failure.", ar: "غالباً لا يسبب مرض الكلى المزمن أعراضاً في مراحله المبكرة. ولا يستطيع لون البول أو رغوته أو التورم أو تغير التبول تشخيص المرض بمفردها؛ إذ يكتشفه كثيرون عبر الفحوص، خصوصاً عند وجود عوامل خطورة مثل السكري أو ارتفاع ضغط الدم أو أمراض القلب والأوعية أو تاريخ عائلي للفشل الكلوي." },
+      { en: "Two key checks are a blood test to estimate glomerular filtration rate (eGFR) and a urine albumin-to-creatinine ratio (UACR). Clinicians interpret results alongside medical history and may repeat tests over time; a single abnormal result does not automatically establish chronic kidney disease. CKD requires evidence of kidney damage or reduced function that persists over time.", ar: "من الفحوص الأساسية تحليل دم لتقدير معدل الترشيح الكبيبي (eGFR)، وتحليل نسبة الألبومين إلى الكرياتينين في البول (UACR). يفسر المختص النتائج مع التاريخ الصحي وقد يكرر الفحوص بمرور الوقت؛ فالنتيجة غير الطبيعية لمرة واحدة لا تثبت تلقائياً مرض الكلى المزمن. ويتطلب التشخيص دليلاً على تلف الكلى أو انخفاض وظيفتها يستمر مع الزمن." },
     ],
     observe: [
       { en: "Persistent urinary changes rather than a single observation", ar: "تغيرات بولية مستمرة لا ملاحظة واحدة" },
       { en: "Swelling, fatigue, or a changed urine pattern", ar: "تورم أو تعب أو تغير في نمط البول" },
       { en: "Existing diabetes, high blood pressure, or family history", ar: "سكري أو ضغط مرتفع أو تاريخ عائلي قائم" },
     ],
-    care: { en: "Book routine medical advice for persistent changes or kidney-risk factors; emergency care is appropriate for sudden severe symptoms or very little urine.", ar: "احجز استشارة روتينية عند تغيرات مستمرة أو وجود عوامل خطورة كلوية؛ وتناسب الرعاية الطارئة الأعراض الشديدة المفاجئة أو قلة البول الشديدة." },
+    care: { en: "If you have diabetes, high blood pressure, cardiovascular disease, or a family history of kidney failure, ask a healthcare professional whether kidney testing is appropriate. Seek prompt care for a major new change in urination, visible blood, or new swelling; very little or no urine with severe illness needs urgent assessment.", ar: "إذا كنت مصاباً بالسكري أو ارتفاع ضغط الدم أو مرض قلبي وعائي، أو لديك تاريخ عائلي للفشل الكلوي، فاسأل مختصاً صحياً عن ملاءمة فحوص الكلى. اطلب تقييماً سريعاً عند تغير كبير وجديد في التبول أو ظهور دم مرئي أو تورم جديد؛ أما قلة البول الشديدة أو انقطاعه مع اعتلال شديد فتحتاج إلى تقييم عاجل." },
+    references: [
+      { title: { en: "What is chronic kidney disease?", ar: "ما مرض الكلى المزمن؟" }, url: "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/what-is-chronic-kidney-disease" },
+      { title: { en: "Identify and evaluate patients with CKD", ar: "تقييم مرض الكلى المزمن وفحوصه" }, url: "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/kidney-disease/identify-manage-patients/evaluate-ckd" },
+      { title: { en: "Albuminuria (proteinuria)", ar: "الألبومين في البول (البيلة البروتينية)" }, url: "https://www.kidney.org/kidney-topics/albuminuria-proteinuria" },
+    ],
   },
   {
     slug: "foamy-urine-proteinuria",
@@ -90,15 +105,20 @@ export const articles: Article[] = [
     description: { en: "A quick stream can make temporary bubbles. Persistently foamy urine may have different explanations and is best assessed with appropriate testing rather than appearance alone.", ar: "يمكن لتدفق البول السريع أن ينتج فقاعات مؤقتة. قد تكون للرغوة المستمرة تفسيرات مختلفة ومن الأفضل تقييمها بالفحوص المناسبة لا بالمظهر وحده." },
     readingTime: { en: "4 min read", ar: "قراءة ٤ دقائق" },
     body: [
-      { en: "Bubbles that disappear quickly can occur with a forceful stream or concentrated urine. Repeated, dense foam is different from one isolated observation.", ar: "قد تظهر فقاعات تزول سريعاً بسبب تدفق قوي أو بول مركز. الرغوة الكثيفة المتكررة تختلف عن ملاحظة منفردة." },
-      { en: "Protein in urine is measured with clinical testing. A clinician may consider urine analysis and other information rather than drawing conclusions from foam alone.", ar: "يُقاس البروتين في البول بالفحوص السريرية. وقد ينظر المختص إلى تحليل البول ومعلومات أخرى بدلاً من استنتاجات مبنية على الرغوة وحدها." },
+      { en: "A forceful urine stream can create bubbles that clear quickly. Repeated foam may have several explanations, and protein (albumin) in urine is one possibility—but foam cannot confirm proteinuria or show why it is happening. Some people with albumin in their urine have no noticeable symptoms.", ar: "قد يؤدي تدفق البول بقوة إلى ظهور فقاعات تختفي سريعاً. وقد تكون للرغوة المتكررة تفسيرات متعددة، منها احتمال وجود البروتين (الألبومين) في البول؛ لكن الرغوة لا تؤكد البيلة البروتينية ولا تكشف سببها. وبعض الأشخاص لديهم ألبومين في البول دون أعراض ملحوظة." },
+      { en: "A clinician may request urinalysis and a urine albumin-to-creatinine ratio (UACR), which measures albumin in relation to creatinine and helps account for urine concentration. Results should be interpreted with health history and, when needed, repeat testing—not by judging the toilet appearance.", ar: "قد يطلب المختص تحليل البول ونسبة الألبومين إلى الكرياتينين في البول (UACR)، وهي تقيس الألبومين مقارنة بالكرياتينين وتساعد على مراعاة تركيز البول. ينبغي تفسير النتائج مع التاريخ الصحي، وقد يلزم تكرار الفحص، لا الحكم من مظهر البول في المرحاض." },
     ],
     observe: [
       { en: "Foam that is repeated and does not clear quickly", ar: "رغوة متكررة لا تختفي سريعاً" },
       { en: "New swelling or a noticeable change in urination", ar: "تورم جديد أو تغير ملحوظ في التبول" },
       { en: "Other symptoms or existing kidney risk factors", ar: "أعراض أخرى أو عوامل خطورة كلوية قائمة" },
     ],
-    care: { en: "Arrange a non-emergency medical review if persistent foam is new or accompanies swelling, blood in urine, or other ongoing symptoms.", ar: "رتّب مراجعة طبية غير طارئة إذا كانت الرغوة المستمرة جديدة أو ترافقها وذمة أو دم في البول أو أعراض أخرى متواصلة." },
+    care: { en: "Arrange a medical review if new foamy urine keeps recurring, especially with swelling, visible blood, high blood pressure, diabetes, or known kidney risk. Seek urgent care for severe symptoms or inability to urinate; foam alone is not usually an emergency diagnosis.", ar: "رتّب مراجعة طبية إذا تكررت الرغوة الجديدة باستمرار، خصوصاً مع التورم أو الدم المرئي أو ارتفاع ضغط الدم أو السكري أو وجود عوامل خطورة كلوية معروفة. اطلب رعاية عاجلة عند الأعراض الشديدة أو تعذر التبول؛ فالرغوة وحدها لا تمثل تشخيصاً طارئاً." },
+    references: [
+      { title: { en: "Assess urine albumin — NIDDK", ar: "تقييم ألبومين البول — NIDDK" }, url: "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/kidney-disease/identify-manage-patients/evaluate-ckd/assess-urine-albumin" },
+      { title: { en: "Albuminuria (proteinuria) — National Kidney Foundation", ar: "الألبومين في البول — المؤسسة الوطنية للكلى" }, url: "https://www.kidney.org/kidney-topics/albuminuria-proteinuria" },
+      { title: { en: "Urinalysis — Mayo Clinic", ar: "تحليل البول — مايو كلينك" }, url: "https://www.mayoclinic.org/tests-procedures/urinalysis/about/pac-20384907" },
+    ],
   },
   {
     slug: "kidney-infection-pyelonephritis",
@@ -109,15 +129,20 @@ export const articles: Article[] = [
     description: { en: "Urinary symptoms can have different causes. Fever, pain in the side or back, and feeling very unwell need prompt professional assessment.", ar: "قد يكون للأعراض البولية أسباب مختلفة. الحمى وألم الجانب أو الظهر والشعور بتوعك شديد تحتاج إلى تقييم مهني سريع." },
     readingTime: { en: "4 min read", ar: "قراءة ٤ دقائق" },
     body: [
-      { en: "Burning while urinating, urgency, or cloudy-looking urine may occur with a urinary tract infection, but no single sign confirms the cause.", ar: "قد يحدث حرقان عند التبول أو إلحاح أو بول يبدو عكراً مع التهاب المسالك، لكن لا توجد علامة واحدة تؤكد السبب." },
-      { en: "When infection affects the upper urinary tract, symptoms can include fever, chills, or side/back pain. These symptoms should be assessed promptly rather than managed from a color guide.", ar: "عندما تؤثر العدوى في الجزء العلوي من المسالك قد تشمل الأعراض حمى أو قشعريرة أو ألم جانب/ظهر. ينبغي تقييمها بسرعة بدلاً من التعامل معها من مخطط لون." },
+      { en: "A kidney infection is a urinary tract infection that usually begins in the bladder and spreads to one or both kidneys. Symptoms can include fever and chills, pain in the back, side, or groin, painful or frequent urination, cloudy or bloody urine, and nausea or vomiting. Urine color or odor alone cannot diagnose an infection.", ar: "التهاب الكلى هو عدوى في المسالك البولية تبدأ عادة في المثانة ثم تمتد إلى كلية واحدة أو الكليتين. وقد تشمل الأعراض الحمى والقشعريرة وألم الظهر أو الخاصرة أو الأربية، والتبول المؤلم أو المتكرر، والبول العكر أو الدموي، والغثيان أو القيء. ولا يشخّص لون البول أو رائحته العدوى بمفردهما." },
+      { en: "A suspected kidney infection needs prompt professional assessment because it can become serious and, rarely, lead to sepsis. A clinician may use symptoms, examination, urine tests or culture, and sometimes blood tests or imaging to guide care.", ar: "يحتاج الاشتباه بالتهاب الكلى إلى تقييم مهني سريع لأنه قد يصبح خطيراً، وقد يؤدي نادراً إلى الإنتان (تعفن الدم). وقد يعتمد المختص على الأعراض والفحص وتحليل البول أو زرعه، وأحياناً فحوص الدم أو التصوير لتوجيه الرعاية." },
     ],
     observe: [
       { en: "Burning or urgency with urination", ar: "حرقان أو إلحاح عند التبول" },
       { en: "Fever, chills, or flank pain", ar: "حمى أو قشعريرة أو ألم في الخاصرة" },
       { en: "Feeling markedly unwell or vomiting", ar: "شعور واضح بالتوعك أو قيء" },
     ],
-    care: { en: "Seek same-day professional advice for urinary symptoms with fever, flank pain, vomiting, or pregnancy; seek urgent care if symptoms are severe.", ar: "اطلب نصيحة مهنية في اليوم نفسه عند أعراض بولية مع حمى أو ألم خاصرة أو قيء أو حمل؛ واطلب رعاية عاجلة إذا كانت الأعراض شديدة." },
+    care: { en: "Seek medical care right away if urinary symptoms occur with fever or chills, back or flank pain, nausea, or vomiting. Confusion, rapid breathing, faintness, severe weakness, or rapidly worsening illness are emergency warning signs.", ar: "اطلب الرعاية الطبية فوراً إذا ترافقَت الأعراض البولية مع الحمى أو القشعريرة أو ألم الظهر أو الخاصرة أو الغثيان أو القيء. ويُعد التشوش أو التنفس السريع أو الإغماء أو الضعف الشديد أو التدهور السريع علامات تستدعي الطوارئ." },
+    references: [
+      { title: { en: "Kidney infection (pyelonephritis) — NIDDK", ar: "التهاب الكلى — NIDDK" }, url: "https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-infection-pyelonephritis" },
+      { title: { en: "Symptoms and causes of kidney infection — NIDDK", ar: "أعراض التهاب الكلى وأسبابه — NIDDK" }, url: "https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-infection-pyelonephritis/symptoms-causes" },
+      { title: { en: "Bladder infection symptoms and causes — NIDDK", ar: "أعراض التهاب المثانة وأسبابه — NIDDK" }, url: "https://www.niddk.nih.gov/health-information/urologic-diseases/bladder-infection-uti-in-adults/symptoms-causes" },
+    ],
   },
   {
     slug: "iga-nephropathy-urine",
@@ -128,15 +153,19 @@ export const articles: Article[] = [
     description: { en: "IgA nephropathy is a kidney condition that can be associated with blood or protein in urine. These signs are not unique to IgA nephropathy.", ar: "اعتلال الكلية بـ IgA حالة كلوية قد ترتبط بوجود دم أو بروتين في البول. وهذه العلامات ليست خاصة به وحده." },
     readingTime: { en: "5 min read", ar: "قراءة ٥ دقائق" },
     body: [
-      { en: "This condition involves the kidney's filtering units. Some people may first notice pink or tea-colored urine, while others are identified through routine urine testing.", ar: "تتضمن هذه الحالة وحدات الترشيح في الكلى. قد يلاحظ بعض الأشخاص بولاً وردياً أو بلون الشاي أولاً، بينما يُكتشف الأمر لدى آخرين عبر فحص بول روتيني." },
-      { en: "Only a clinical assessment can determine why blood or protein is present. Monitoring plans differ from person to person and are established with a healthcare team.", ar: "لا يحدد سبب وجود الدم أو البروتين إلا التقييم السريري. وتختلف خطط المتابعة من شخص لآخر وتوضع مع فريق صحي." },
+      { en: "IgA nephropathy is a condition involving the kidney's filtering units. Some people have visible blood that makes urine look pink or cola-colored, protein in the urine that may cause foam, or swelling; others have no obvious symptoms and are identified through testing. These findings occur in many conditions and do not identify IgA nephropathy by themselves.", ar: "اعتلال الكلية بـ IgA حالة تصيب وحدات الترشيح في الكلى. قد يظهر لدى بعض الأشخاص دم يجعل البول وردياً أو بلون الكولا، أو بروتين في البول قد يسبب رغوة، أو تورم؛ بينما لا تظهر أعراض واضحة لدى آخرين ويُكتشف الأمر بالفحوص. وتحدث هذه العلامات في حالات كثيرة ولا تحدد اعتلال الكلية بـ IgA بمفردها." },
+      { en: "Assessment may include urine and blood tests to check protein levels and kidney function. A kidney biopsy is required to confirm IgA nephropathy; urine color, a recent respiratory infection, or a urine test alone cannot establish the diagnosis. The KDIGO 2025 guideline provides current specialist recommendations, and individual evaluation and monitoring should be planned with a kidney-care team.", ar: "قد يشمل التقييم تحاليل البول والدم لفحص البروتين ووظائف الكلى. وتلزم خزعة الكلى لتأكيد اعتلال الكلية بـ IgA؛ فلا يثبت التشخيص لون البول أو عدوى تنفسية حديثة أو تحليل البول وحده. وتقدم إرشادات KDIGO لعام 2025 توصيات تخصصية حديثة، وينبغي وضع التقييم والمتابعة الفردية مع فريق رعاية الكلى." },
     ],
     observe: [
       { en: "Repeated pink, red, or tea-colored urine", ar: "بول وردي أو أحمر أو بلون الشاي متكرر" },
       { en: "Persistent foam or a known kidney-health concern", ar: "رغوة مستمرة أو قلق كُلوي معروف" },
       { en: "Changes after a respiratory or other infection", ar: "تغيرات بعد عدوى تنفسية أو غيرها" },
     ],
-    care: { en: "Discuss recurrent visible color changes or persistent foam with a clinician. Seek urgent care for severe symptoms, heavy bleeding, or very little urine.", ar: "ناقش تغيرات اللون المرئية المتكررة أو الرغوة المستمرة مع مختص. اطلب رعاية عاجلة للأعراض الشديدة أو النزف الغزير أو قلة البول الشديدة." },
+    care: { en: "Discuss repeated visible blood, persistent foamy urine, swelling, or abnormal kidney tests with a healthcare professional. Seek urgent care for heavy bleeding, very little urine, or severe or rapidly worsening symptoms.", ar: "ناقش الدم المرئي المتكرر أو الرغوة المستمرة أو التورم أو نتائج فحوص الكلى غير الطبيعية مع مختص صحي. اطلب رعاية عاجلة عند النزف الغزير أو قلة البول الشديدة أو الأعراض الشديدة أو المتفاقمة بسرعة." },
+    references: [
+      { title: { en: "IgA nephropathy — NIDDK", ar: "اعتلال الكلية بـ IgA — NIDDK" }, url: "https://www.niddk.nih.gov/health-information/kidney-disease/iga-nephropathy" },
+      { title: { en: "KDIGO 2025 IgAN/IgAV Clinical Practice Guideline", ar: "إرشادات KDIGO لعام 2025 لاعتلال الكلية بـ IgA" }, url: "https://kdigo.org/guidelines/iga-nephropathy/" },
+    ],
   },
   {
     slug: "uti-symptoms-urine-color",
@@ -147,15 +176,20 @@ export const articles: Article[] = [
     description: { en: "A urinary tract infection can affect comfort, frequency, and urine appearance. Symptoms and testing—not color alone—inform professional assessment.", ar: "قد يؤثر التهاب المسالك على الراحة وتواتر البول ومظهره. الأعراض والفحوص، لا اللون وحده، هي ما يوجه التقييم المهني." },
     readingTime: { en: "4 min read", ar: "قراءة ٤ دقائق" },
     body: [
-      { en: "Cloudiness, a stronger odor, and a change in urine color can occur for many reasons. When they appear with burning, urgency, or lower abdominal discomfort, it is useful to consider prompt advice.", ar: "قد تحدث العكارة أو الرائحة الأقوى أو تغير لون البول لأسباب كثيرة. وعندما تظهر مع حرقان أو إلحاح أو انزعاج بأسفل البطن، فمن المفيد التفكير في طلب نصيحة سريعة." },
-      { en: "A urine test can help a clinician assess what is happening. Hydration may affect concentration and color, but drinking water should not delay care for persistent or severe symptoms.", ar: "يمكن أن يساعد تحليل البول المختص في تقييم ما يحدث. قد يؤثر الترطيب في تركيز البول ولونه، لكن شرب الماء لا ينبغي أن يؤخر الرعاية عند الأعراض المستمرة أو الشديدة." },
+      { en: "A bladder infection may cause burning during urination, frequent or urgent trips to the toilet, lower abdominal discomfort, and cloudy, bloody, or strong-smelling urine. Cloudiness, odor, or color change on its own can have other causes and does not confirm a urinary tract infection.", ar: "قد يسبب التهاب المثانة حرقاناً أثناء التبول، أو تكرار الحاجة إلى المرحاض أو الإلحاح، أو انزعاجاً أسفل البطن، وقد يبدو البول عكراً أو دموياً أو ذا رائحة قوية. أما العكارة أو الرائحة أو تغير اللون بمفرده فقد تكون له أسباب أخرى ولا يؤكد التهاب المسالك البولية." },
+      { en: "A healthcare professional considers symptoms and medical history and may request urinalysis or a urine culture when appropriate. Fever, chills, pain in the back or side, nausea, or vomiting can indicate that infection has reached the kidneys and needs prompt assessment. Drinking extra water should not delay care for concerning symptoms.", ar: "ينظر المختص الصحي في الأعراض والتاريخ المرضي، وقد يطلب تحليل البول أو زرعه عند الحاجة. وقد تشير الحمى أو القشعريرة أو ألم الظهر أو الخاصرة أو الغثيان أو القيء إلى وصول العدوى للكلى، ما يستدعي تقييماً سريعاً. ولا ينبغي أن يؤخر شرب الماء طلب الرعاية عند وجود أعراض مقلقة." },
     ],
     observe: [
       { en: "Burning, urgency, or needing to urinate more often", ar: "حرقان أو إلحاح أو الحاجة للتبول أكثر" },
       { en: "Cloudy urine or an unusually strong odor with symptoms", ar: "بول عكر أو رائحة قوية غير معتادة مع أعراض" },
       { en: "Fever, flank pain, or blood in urine", ar: "حمى أو ألم خاصرة أو دم في البول" },
     ],
-    care: { en: "Seek professional advice for possible UTI symptoms that persist, and seek urgent care for fever, flank pain, vomiting, or severe symptoms.", ar: "اطلب نصيحة مهنية عند استمرار أعراض التهاب المسالك المحتملة، واطلب رعاية عاجلة للحمى أو ألم الخاصرة أو القيء أو الأعراض الشديدة." },
+    care: { en: "Contact a healthcare professional for persistent or bothersome urinary symptoms. Seek same-day or urgent assessment if symptoms include fever, chills, flank or back pain, vomiting, pregnancy, or feeling very unwell; severe symptoms require emergency care.", ar: "تواصل مع مختص صحي عند استمرار الأعراض البولية أو إزعاجها. واطلب تقييماً في اليوم نفسه أو تقييماً عاجلاً إذا شملت الأعراض الحمى أو القشعريرة أو ألم الخاصرة أو الظهر أو القيء أو الحمل أو الشعور بتوعك شديد؛ أما الأعراض الشديدة فتحتاج إلى رعاية طارئة." },
+    references: [
+      { title: { en: "Symptoms and causes of bladder infection in adults — NIDDK", ar: "أعراض التهاب المثانة وأسبابه لدى البالغين — NIDDK" }, url: "https://www.niddk.nih.gov/health-information/urologic-diseases/bladder-infection-uti-in-adults/symptoms-causes" },
+      { title: { en: "Diagnosis of bladder infection in adults — NIDDK", ar: "تشخيص التهاب المثانة لدى البالغين — NIDDK" }, url: "https://www.niddk.nih.gov/health-information/urologic-diseases/bladder-infection-uti-in-adults/diagnosis" },
+      { title: { en: "Kidney infection — NIDDK", ar: "التهاب الكلى — NIDDK" }, url: "https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-infection-pyelonephritis" },
+    ],
   },
 ];
 
@@ -170,8 +204,8 @@ export const urineColors = [
 ];
 
 export const sourceLinks = [
+  { name: "NIDDK — Kidney health and urinary conditions", url: "https://www.niddk.nih.gov/health-information" },
+  { name: "National Kidney Foundation — Kidney health", url: "https://www.kidney.org/" },
+  { name: "KDIGO — Clinical practice guidelines", url: "https://kdigo.org/guidelines/" },
   { name: "Mayo Clinic — Urine color", url: "https://www.mayoclinic.org/diseases-conditions/urine-color/symptoms-causes/syc-20367333" },
-  { name: "MedlinePlus — Blood in urine", url: "https://medlineplus.gov/lab-tests/blood-in-urine/" },
-  { name: "National Kidney Foundation", url: "https://www.kidney.org/" },
-  { name: "PubMed — Urine color chart and hydration", url: "https://pubmed.ncbi.nlm.nih.gov/16552947/" },
 ];
