@@ -44,9 +44,9 @@ export const articles: Article[] = [
     ],
     care: { en: "Seek urgent medical assessment for severe or worsening flank pain, fever or chills, repeated vomiting, difficulty or inability to pass urine, or visible blood. Fever with possible urinary obstruction is especially urgent.", ar: "اطلب تقييماً طبياً عاجلاً عند ألم الخاصرة الشديد أو المتفاقم، أو الحمى أو القشعريرة، أو القيء المتكرر، أو صعوبة التبول أو تعذره، أو ظهور دم مرئي. وتكون الحمى مع احتمال انسداد المسالك حالة تستدعي استعجالاً خاصاً." },
     references: [
-      { title: { en: "Kidney stones: symptoms and causes", ar: "أعراض حصى الكلى وأسبابها" }, url: "https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/symptoms-causes" },
-      { title: { en: "Diagnosis of kidney stones", ar: "تشخيص حصى الكلى" }, url: "https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/diagnosis" },
-      { title: { en: "Urine color", ar: "لون البول" }, url: "https://www.mayoclinic.org/diseases-conditions/urine-color/symptoms-causes/syc-20367333" },
+      { title: { en: "Kidney stones: symptoms and causes — NIDDK", ar: "أعراض حصى الكلى وأسبابها" }, url: "https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/symptoms-causes" },
+      { title: { en: "Diagnosis of kidney stones — NIDDK", ar: "تشخيص حصى الكلى" }, url: "https://www.niddk.nih.gov/health-information/urologic-diseases/kidney-stones/diagnosis" },
+      { title: { en: "Urine color — Mayo Clinic", ar: "لون البول" }, url: "https://www.mayoclinic.org/diseases-conditions/urine-color/symptoms-causes/syc-20367333" },
     ],
   },
   {
@@ -68,8 +68,8 @@ export const articles: Article[] = [
     ],
     care: { en: "Contact a healthcare professional promptly about any visible blood in urine, including a first episode or painless bleeding. Seek emergency care for heavy bleeding or clots with difficulty urinating, inability to pass urine, faintness, severe pain, or fever.", ar: "تواصل سريعاً مع مختص صحي عند ظهور دم مرئي في البول، حتى في المرة الأولى أو عند غياب الألم. اطلب رعاية طارئة عند النزف الغزير أو الجلطات المصحوبة بصعوبة التبول، أو تعذر إخراج البول، أو الإغماء أو الدوار الشديد، أو الألم الشديد أو الحمى." },
     references: [
-      { title: { en: "Hematuria (blood in the urine)", ar: "البيلة الدموية (الدم في البول)" }, url: "https://www.niddk.nih.gov/health-information/urologic-diseases/hematuria-blood-urine" },
-      { title: { en: "Urine color: symptoms and causes", ar: "لون البول: الأعراض والأسباب" }, url: "https://www.mayoclinic.org/diseases-conditions/urine-color/symptoms-causes/syc-20367333" },
+      { title: { en: "Hematuria (blood in the urine) — NIDDK", ar: "البيلة الدموية (الدم في البول)" }, url: "https://www.niddk.nih.gov/health-information/urologic-diseases/hematuria-blood-urine" },
+      { title: { en: "Urine color: symptoms and causes — Mayo Clinic", ar: "لون البول: الأعراض والأسباب" }, url: "https://www.mayoclinic.org/diseases-conditions/urine-color/symptoms-causes/syc-20367333" },
     ],
   },
   {
@@ -91,9 +91,9 @@ export const articles: Article[] = [
     ],
     care: { en: "If you have diabetes, high blood pressure, cardiovascular disease, or a family history of kidney failure, ask a healthcare professional whether kidney testing is appropriate. Seek prompt care for a major new change in urination, visible blood, or new swelling; very little or no urine with severe illness needs urgent assessment.", ar: "إذا كنت مصاباً بالسكري أو ارتفاع ضغط الدم أو مرض قلبي وعائي، أو لديك تاريخ عائلي للفشل الكلوي، فاسأل مختصاً صحياً عن ملاءمة فحوص الكلى. اطلب تقييماً سريعاً عند تغير كبير وجديد في التبول أو ظهور دم مرئي أو تورم جديد؛ أما قلة البول الشديدة أو انقطاعه مع اعتلال شديد فتحتاج إلى تقييم عاجل." },
     references: [
-      { title: { en: "What is chronic kidney disease?", ar: "ما مرض الكلى المزمن؟" }, url: "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/what-is-chronic-kidney-disease" },
-      { title: { en: "Identify and evaluate patients with CKD", ar: "تقييم مرض الكلى المزمن وفحوصه" }, url: "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/kidney-disease/identify-manage-patients/evaluate-ckd" },
-      { title: { en: "Albuminuria (proteinuria)", ar: "الألبومين في البول (البيلة البروتينية)" }, url: "https://www.kidney.org/kidney-topics/albuminuria-proteinuria" },
+      { title: { en: "What is chronic kidney disease? — NIDDK", ar: "ما مرض الكلى المزمن؟" }, url: "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/what-is-chronic-kidney-disease" },
+      { title: { en: "Identify and evaluate patients with CKD — NIDDK", ar: "تقييم مرض الكلى المزمن وفحوصه" }, url: "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/kidney-disease/identify-manage-patients/evaluate-ckd" },
+      { title: { en: "Albuminuria (proteinuria) — National Kidney Foundation", ar: "الألبومين في البول (البيلة البروتينية)" }, url: "https://www.kidney.org/kidney-topics/albuminuria-proteinuria" },
     ],
   },
   {
