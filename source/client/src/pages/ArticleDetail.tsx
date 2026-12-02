@@ -21,7 +21,7 @@ export default function ArticleDetail() {
   return <PageFrame>
     <article className="article-detail">
       <div className="shell">
-        <Link href="/articles.html" className="back-link"><ArrowLeft size={16} /> {isAr ? "العودة إلى المقالات" : "All articles"}</Link>
+        <a href={`${import.meta.env.BASE_URL}articles.html`} className="back-link"><ArrowLeft size={16} /> {isAr ? "العودة إلى المقالات" : "All articles"}</a>
         <div className="article-detail-head">
           <div>
             <div className="article-meta"><span>{text(article.category, language)}</span><span><Clock3 size={13} /> {text(article.readingTime, language)}</span></div>
