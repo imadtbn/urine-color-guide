@@ -34,7 +34,7 @@ export default function ArticleDetail() {
           <div className="article-read-label"><BookOpenCheck size={23} /><span>{isAr ? "قراءة تثقيفية" : "Educational reading"}</span></div>
         </div>
       </div>
-      <div className="shell article-feature-image"><img src={article.image} alt="" /></div>
+      <div className="shell article-feature-image"><img src={article.image} alt="" loading="eager" fetchPriority="high" decoding="async" /></div>
       <AdUnit variant="top" />
       <div className="shell article-content-layout">
         <div className="article-copy">
