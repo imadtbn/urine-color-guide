@@ -30,16 +30,16 @@ const labels = {
 const navigation = [
   { label: labels.explorer, href: "/", Icon: Compass },
   { label: labels.colors, href: "/#chart", Icon: Palette },
-  { label: labels.articles, href: "/articles", Icon: BookOpen },
+  { label: labels.articles, href: "/articles.html", Icon: BookOpen },
   { label: labels.safety, href: "/#seek-care", Icon: HeartPulse },
-  { label: labels.about, href: "/about", Icon: Info },
+  { label: labels.about, href: "/about.html", Icon: Info },
 ] as const;
 
 const footerNavigation = [
   { label: { en: "Home", ar: "الرئيسية" }, href: "/", Icon: House },
   { label: labels.articles, href: "/articles", Icon: BookOpen },
   { label: labels.about, href: "/about", Icon: Info },
-  { label: labels.privacy, href: "/privacy", Icon: ShieldCheck },
+  { label: labels.privacy, href: "/privacy.html", Icon: ShieldCheck },
 ] as const;
 
 function sourceIcon(url: string) {
