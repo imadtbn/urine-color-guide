@@ -1,7 +1,7 @@
 /** Design system reminder — Calm Laboratory article pages prioritize calm, evidence-conscious reading and visible safety context. */
 import { useEffect } from "react";
 import { AlertTriangle, ArrowLeft, BookOpenCheck, CheckCircle2, Clock3 } from "lucide-react";
-import { Link, useRoute } from "wouter";
+import { useRoute } from "wouter";
 import { AdUnit } from "@/components/AdUnit";
 import { ArticleCard } from "@/components/ArticleCard";
 import { PageFrame } from "@/components/SiteShell";
