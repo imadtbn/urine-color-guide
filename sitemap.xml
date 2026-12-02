@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://imadtbn.github.io/urine-color-guide/</loc><lastmod>2026-08-24</lastmod><changefreq>weekly</changefreq><priority>1.0</priority><xhtml:link rel="alternate" hreflang="en" href="https://imadtbn.github.io/urine-color-guide/"/><xhtml:link rel="alternate" hreflang="ar" href="https://imadtbn.github.io/urine-color-guide/?lang=ar"/></url>
-  <url><loc>https://imadtbn.github.io/urine-color-guide/articles</loc><lastmod>2026-08-24</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://imadtbn.github.io/urine-color-guide/articles/kidney-stones-urine-color</loc><lastmod>2026-08-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://imadtbn.github.io/urine-color-guide/articles/blood-in-urine-hematuria</loc><lastmod>2026-08-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://imadtbn.github.io/urine-color-guide/articles/chronic-kidney-disease-urine-signs</loc><lastmod>2026-08-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://imadtbn.github.io/urine-color-guide/articles/foamy-urine-proteinuria</loc><lastmod>2026-08-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://imadtbn.github.io/urine-color-guide/articles/kidney-infection-pyelonephritis</loc><lastmod>2026-08-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://imadtbn.github.io/urine-color-guide/articles/iga-nephropathy-urine</loc><lastmod>2026-08-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://imadtbn.github.io/urine-color-guide/articles/uti-symptoms-urine-color</loc><lastmod>2026-08-24</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://imadtbn.github.io/urine-color-guide/about</loc><lastmod>2026-08-24</lastmod><changefreq>yearly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://imadtbn.github.io/urine-color-guide/privacy</loc><lastmod>2026-08-24</lastmod><changefreq>yearly</changefreq><priority>0.3</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://imadtbn.github.io/urine-color-guide/</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>1</priority></url>
+  <url><loc>https://imadtbn.github.io/urine-color-guide/articles.html</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://imadtbn.github.io/urine-color-guide/articles/foamy-urine-proteinuria.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://imadtbn.github.io/urine-color-guide/articles/kidney-stones-urine-color.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://imadtbn.github.io/urine-color-guide/articles/blood-in-urine-hematuria.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://imadtbn.github.io/urine-color-guide/articles/chronic-kidney-disease-urine-signs.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://imadtbn.github.io/urine-color-guide/articles/kidney-infection-pyelonephritis.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://imadtbn.github.io/urine-color-guide/articles/iga-nephropathy-urine.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://imadtbn.github.io/urine-color-guide/articles/uti-symptoms-urine-color.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://imadtbn.github.io/urine-color-guide/contact.html</loc><lastmod>2026-12-02</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://imadtbn.github.io/urine-color-guide/disclaimer.html</loc><lastmod>2026-12-02</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
+  <url><loc>https://imadtbn.github.io/urine-color-guide/privacy.html</loc><lastmod>2026-12-02</lastmod><changefreq>yearly</changefreq><priority>0.4</priority></url>
 </urlset>
