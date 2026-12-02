@@ -1,7 +1,7 @@
 /** Design system reminder — Calm Laboratory article pages prioritize calm, evidence-conscious reading and visible safety context. */
 import { useEffect } from "react";
 import { AlertTriangle, ArrowLeft, BookOpenCheck, CheckCircle2, Clock3 } from "lucide-react";
-import { useRoute } from "wouter";
+import { useLocation } from "wouter";
 import { AdUnit } from "@/components/AdUnit";
 import { ArticleCard } from "@/components/ArticleCard";
 import { PageFrame } from "@/components/SiteShell";
@@ -10,9 +10,12 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import NotFound from "@/pages/NotFound";
 
 export default function ArticleDetail() {
-  const [, staticParams] = useRoute("/articles/:slug.html");
-  const [, legacyParams] = useRoute("/articles/:slug");
-  const article = articles.find((item) => item.slug === (staticParams?.slug || legacyParams?.slug));
+  const [location] = useLocation();
+  // Wouter's route-param type parser treats the ".html" suffix as part of the
+  // parameter name. Parse the pathname instead so both canonical and legacy
+  // article URLs remain supported without weakening TypeScript checks.
+  const articleSlug = location.match(/^\/articles\/([^/]+?)(?:\.html)?\/?$/)?.[1];
+  const article = articles.find((item) => item.slug === articleSlug);
   const { language } = useLanguage();
   const isAr = language === "ar";
   useEffect(() => { if (article) document.title = `${text(article.title, language)} | Urine Color Guide`; }, [article, language]);
