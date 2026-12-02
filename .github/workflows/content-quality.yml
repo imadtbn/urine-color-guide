@@ -25,8 +25,14 @@ jobs:
           node-version: 22
           cache: pnpm
           cache-dependency-path: source/pnpm-lock.yaml
-      - name: Run medical content regression tests
-        run: node --test tests/medical-content.test.js
+      - name: Run medical and performance regression tests
+        run: node --test tests/medical-content.test.js tests/performance-pwa.test.js
+      - name: Install Playwright browser runner
+        run: npm install --no-save --no-audit --no-fund playwright
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Run responsive browser checks
+        run: node tests/browser-compat.cjs
       - name: Install source dependencies
         run: pnpm install --frozen-lockfile
         working-directory: source
