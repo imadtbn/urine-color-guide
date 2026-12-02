@@ -15,17 +15,17 @@ const articles = [
 ];
 
 for (const article of articles) {
-  test(`${article.slug} has evidence-linked bilingual medical content`, () => {
-    const html = fs.readFileSync(path.join(root, "articles", `${article.slug}.html`), "utf8");
-    const main = html.match(/<main>([\\s\\S]*?)<\\/main>/i)?.[1] || "";
-    assert.equal((main.match(/<h1\\b/gi) || []).length, 1, "one descriptive H1 is required");
+  test(article.slug + " has evidence-linked bilingual medical content", () => {
+    const html = fs.readFileSync(path.join(root, "articles", article.slug + ".html"), "utf8");
+    const main = html.match(/<main>([\s\S]*?)<\/main>/i)?.[1] || "";
+    assert.equal((main.match(/<h1\b/gi) || []).length, 1, "one descriptive H1 is required");
     assert.match(main, /class="panel references"/, "topic-specific references are required");
     assert.match(main, /lang="ar" dir="rtl"/, "Arabic content must remain available");
     assert.match(main, /This article is for general education/i, "medical disclaimer is required");
     assert.ok((main.match(/target="_blank" rel="noopener noreferrer"/g) || []).length >= 4, "at least two external sources should be linked bilingually");
-    for (const pattern of article.checks) assert.match(main, pattern, `missing clinical safety/content marker: ${pattern}`);
+    for (const pattern of article.checks) assert.match(main, pattern, "missing clinical safety/content marker: " + pattern);
 
-    const schemaText = html.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/i)?.[1];
+    const schemaText = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/i)?.[1];
     assert.ok(schemaText, "Article JSON-LD is required");
     const graph = JSON.parse(schemaText);
     const articleNode = graph["@graph"].find((node) => node["@type"] === "Article");
@@ -37,14 +37,14 @@ for (const article of articles) {
 test("React article data provides references for every article", () => {
   const source = fs.readFileSync(path.join(root, "source/client/src/content/site.ts"), "utf8");
   for (const article of articles) {
-    const start = source.indexOf(`slug: "${article.slug}"`);
-    assert.notEqual(start, -1, `missing source article ${article.slug}`);
-    const end = source.indexOf("\\n  },", start);
-    assert.notEqual(end, -1, `unterminated source article ${article.slug}`);
-    assert.match(source.slice(start, end), /references: \\[/, `missing source references for ${article.slug}`);
+    const start = source.indexOf('slug: "' + article.slug + '"');
+    assert.notEqual(start, -1, "missing source article " + article.slug);
+    const end = source.indexOf("\n  },", start);
+    assert.notEqual(end, -1, "unterminated source article " + article.slug);
+    assert.match(source.slice(start, end), /references: \[/, "missing source references for " + article.slug);
   }
   const detail = fs.readFileSync(path.join(root, "source/client/src/pages/ArticleDetail.tsx"), "utf8");
-  assert.match(detail, /article\\.references\\.map/, "React article page must render references");
+  assert.match(detail, /article\.references\.map/, "React article page must render references");
 });
 
 test("about page states the editorial and medical-review limitations", () => {
