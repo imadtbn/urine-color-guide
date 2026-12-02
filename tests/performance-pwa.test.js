@@ -16,7 +16,8 @@ test("source and published pages allow browser zoom", () => {
 
 test("editorial image references use WebP and defer non-critical images", () => {
   const content = read("source/client/src/content/site.ts");
-  assert.match(content, /assets\/images\/[^"`]+\.webp/);
+  assert.match(content, /const assetBase = .*assets\/images/);
+  assert.match(content, /image: `\$\{assetBase\}\/[^`]+\.webp`/);
   assert.doesNotMatch(content, /assets\/images\/[^"`]+\.(?:png|jpe?g)/i);
   assert.match(read("source/client/src/components/ArticleCard.tsx"), /loading="lazy" decoding="async"/);
   assert.match(read("source/client/src/pages/Home.tsx"), /loading="eager" fetchPriority="high"/);
