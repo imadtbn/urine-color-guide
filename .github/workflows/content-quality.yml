@@ -1,0 +1,35 @@
+name: Content quality checks
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  content-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.4.1
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: source/pnpm-lock.yaml
+      - name: Run medical content regression tests
+        run: node --test tests/medical-content.test.js
+      - name: Install source dependencies
+        run: pnpm install --frozen-lockfile
+        working-directory: source
+      - name: Type-check the React application
+        run: pnpm check
+        working-directory: source
