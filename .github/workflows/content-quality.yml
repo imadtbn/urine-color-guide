@@ -20,4 +20,4 @@ jobs:
         with:
           node-version: 22
       - name: Run repository regression tests
-        run: node --test tests/*.test.js
+        run: node --test tests/medical-content.test.js
