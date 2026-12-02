@@ -25,6 +25,17 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = language;
     document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
     document.documentElement.classList.toggle("rtl", language === "ar");
+    const localizedDescription = language === "ar"
+      ? "دليل تثقيفي لفهم تغيرات لون البول والأعراض المصاحبة ومتى ينبغي طلب الرعاية المهنية."
+      : "An educational guide to common urine color changes, related symptoms, and when to seek professional care.";
+    const setMeta = (selector: string, content: string) => {
+      const element = document.querySelector<HTMLMetaElement>(selector);
+      if (element) element.content = content;
+    };
+    setMeta('meta[name="description"]', localizedDescription);
+    setMeta('meta[property="og:description"]', localizedDescription);
+    setMeta('meta[name="twitter:description"]', localizedDescription);
+    setMeta('meta[property="og:locale"]', language === "ar" ? "ar_DZ" : "en_US");
     localStorage.setItem("ucg-language", language);
   }, [language]);
 
