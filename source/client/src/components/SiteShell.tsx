@@ -30,16 +30,16 @@ const labels = {
 const navigation = [
   { label: labels.explorer, href: "/", Icon: Compass },
   { label: labels.colors, href: "/#chart", Icon: Palette },
-  { label: labels.articles, href: "/articles", Icon: BookOpen },
+  { label: labels.articles, href: "/articles.html", Icon: BookOpen },
   { label: labels.safety, href: "/#seek-care", Icon: HeartPulse },
-  { label: labels.about, href: "/about", Icon: Info },
+  { label: labels.about, href: "/about.html", Icon: Info },
 ] as const;
 
 const footerNavigation = [
   { label: { en: "Home", ar: "الرئيسية" }, href: "/", Icon: House },
   { label: labels.articles, href: "/articles", Icon: BookOpen },
   { label: labels.about, href: "/about", Icon: Info },
-  { label: labels.privacy, href: "/privacy", Icon: ShieldCheck },
+  { label: labels.privacy, href: "/privacy.html", Icon: ShieldCheck },
 ] as const;
 
 function sourceIcon(url: string) {
@@ -78,7 +78,12 @@ export function SiteHeader() {
           <span className="brand-copy"><strong>Urine</strong><em>Color Guide</em><span className="brand-measure" aria-hidden="true"><i /><i /><i /></span></span>
         </Link>
         <nav id="site-primary-nav" className={`primary-nav ${open ? "primary-nav--open" : ""}`} aria-label={isAr ? "التنقل الأساسي" : "Primary navigation"}>
-          {navigation.map(({ label, href, Icon }) => (
+          {navigation.map(({ label, href, Icon }) => href.endsWith(".html") ? (
+            <a key={href} href={`${import.meta.env.BASE_URL}${href.slice(1)}`} onClick={() => setOpen(false)}>
+              <Icon className="nav-link-icon" size={16} strokeWidth={1.9} aria-hidden="true" />
+              <span>{text(label, language)}</span>
+            </a>
+          ) : (
             <Link key={href} href={href} onClick={() => setOpen(false)}>
               <Icon className="nav-link-icon" size={16} strokeWidth={1.9} aria-hidden="true" />
               <span>{text(label, language)}</span>
@@ -114,7 +119,12 @@ export function SiteFooter() {
         </section>
         <section>
           <p className="footer-heading">{isAr ? "التصفح" : "Navigate"}</p>
-          {footerNavigation.map(({ label, href, Icon }) => (
+          {footerNavigation.map(({ label, href, Icon }) => href.endsWith(".html") ? (
+            <a href={`${import.meta.env.BASE_URL}${href.slice(1)}`} key={href}>
+              <Icon className="footer-link-icon" size={16} strokeWidth={1.9} aria-hidden="true" />
+              <span>{text(label, language)}</span>
+            </a>
+          ) : (
             <Link href={href} key={href}>
               <Icon className="footer-link-icon" size={16} strokeWidth={1.9} aria-hidden="true" />
               <span>{text(label, language)}</span>

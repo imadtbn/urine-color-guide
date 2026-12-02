@@ -1,7 +1,7 @@
 /** Design system reminder — Calm Laboratory article pages prioritize calm, evidence-conscious reading and visible safety context. */
 import { useEffect } from "react";
 import { AlertTriangle, ArrowLeft, BookOpenCheck, CheckCircle2, Clock3 } from "lucide-react";
-import { Link, useRoute } from "wouter";
+import { useRoute } from "wouter";
 import { AdUnit } from "@/components/AdUnit";
 import { ArticleCard } from "@/components/ArticleCard";
 import { PageFrame } from "@/components/SiteShell";
@@ -10,8 +10,9 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import NotFound from "@/pages/NotFound";
 
 export default function ArticleDetail() {
-  const [, params] = useRoute("/articles/:slug");
-  const article = articles.find((item) => item.slug === params?.slug);
+  const [, staticParams] = useRoute("/articles/:slug.html");
+  const [, legacyParams] = useRoute("/articles/:slug");
+  const article = articles.find((item) => item.slug === (staticParams?.slug || legacyParams?.slug));
   const { language } = useLanguage();
   const isAr = language === "ar";
   useEffect(() => { if (article) document.title = `${text(article.title, language)} | Urine Color Guide`; }, [article, language]);
@@ -20,7 +21,7 @@ export default function ArticleDetail() {
   return <PageFrame>
     <article className="article-detail">
       <div className="shell">
-        <Link href="/articles" className="back-link"><ArrowLeft size={16} /> {isAr ? "العودة إلى المقالات" : "All articles"}</Link>
+        <a href={`${import.meta.env.BASE_URL}articles.html`} className="back-link"><ArrowLeft size={16} /> {isAr ? "العودة إلى المقالات" : "All articles"}</a>
         <div className="article-detail-head">
           <div>
             <div className="article-meta"><span>{text(article.category, language)}</span><span><Clock3 size={13} /> {text(article.readingTime, language)}</span></div>
