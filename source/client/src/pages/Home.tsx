@@ -3,7 +3,6 @@
  */
 import { useEffect, useState } from "react";
 import { AlertTriangle, ArrowUpRight, ChevronDown, CircleHelp, Droplets, FlaskConical, ShieldCheck, Sparkles } from "lucide-react";
-import { Link } from "wouter";
 import { AdUnit } from "@/components/AdUnit";
 import { ArticleCard } from "@/components/ArticleCard";
 import { PageFrame } from "@/components/SiteShell";
