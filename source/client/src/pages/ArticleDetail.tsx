@@ -44,6 +44,12 @@ export default function ArticleDetail() {
           <section className="care-panel">
             <AlertTriangle size={22} aria-hidden="true" /><div><p className="panel-kicker">{isAr ? "متى تطلب الرعاية" : "When to seek care"}</p><p>{text(article.care, language)}</p></div>
           </section>
+          <section className="observe-panel references-panel" aria-labelledby="article-references-title">
+            <p className="panel-kicker">{isAr ? "المراجع الطبية" : "Medical references"}</p>
+            <h2 id="article-references-title">{isAr ? "مصادر موثوقة لمزيد من القراءة" : "Trusted sources for further reading"}</h2>
+            <ul>{article.references.map((reference) => <li key={reference.url}><a href={reference.url} target="_blank" rel="noopener noreferrer">{text(reference.title, language)}</a></li>)}</ul>
+            <p>{isAr ? "المراجع للتثقيف العام، ولا تغني عن التقييم الطبي الفردي." : "These references are for general education and do not replace individual medical assessment."}</p>
+          </section>
           <p className="article-disclaimer">{isAr ? "المعلومات هنا للتثقيف العام ولا تغني عن تقييم مختص. إذا كانت الأعراض شديدة أو متفاقمة، تواصل مع خدمة طبية عاجلة." : "This information is for general education and does not replace professional assessment. If symptoms are severe or worsening, contact urgent medical services."}</p>
         </div>
         <aside className="article-aside">
