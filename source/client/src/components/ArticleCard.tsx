@@ -7,7 +7,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 export function ArticleCard({ article, featured = false }: { article: Article; featured?: boolean }) {
   const { language } = useLanguage();
   return (
-    <Link href={`/articles/${article.slug}`} className={`article-card ${featured ? "article-card--featured" : ""}`}>
+    <Link href={`/articles/${article.slug}.html`} className={`article-card ${featured ? "article-card--featured" : ""}`}>
       <div className="article-image-wrap"><img src={article.image} alt="" className="article-image" loading="lazy" /></div>
       <div className="article-card-body">
         <div className="clinical-label"><i />{language === "ar" ? "تثقيفي · سياقي" : "Educational · Contextual"}</div>
