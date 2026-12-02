@@ -14,9 +14,13 @@ function AppRoutes() {
   return <Switch>
     <Route path="/" component={Home} />
     <Route path="/articles" component={Articles} />
+    <Route path="/articles.html" component={Articles} />
+    <Route path="/articles/:slug.html" component={ArticleDetail} />
     <Route path="/articles/:slug" component={ArticleDetail} />
     <Route path="/about" component={AboutPage} />
+    <Route path="/about.html" component={AboutPage} />
     <Route path="/privacy" component={PrivacyPage} />
+    <Route path="/privacy.html" component={PrivacyPage} />
     <Route component={NotFound} />
   </Switch>;
 }
