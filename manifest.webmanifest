@@ -7,5 +7,12 @@
   "scope": "/urine-color-guide/",
   "display": "standalone",
   "background_color": "#FBFAF5",
-  "theme_color": "#123D5A"
+  "theme_color": "#123D5A",
+  "icons": [
+    {
+      "src": "/urine-color-guide/assets/images/urine-guide-mark.png",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
 }

@@ -9,7 +9,7 @@
     adsenseSlots: {
       top: "7867079394",
       inline: "3143411927",
-      bottom: "6528123169"
+      bottom: "3143411927"
     }
   };
 

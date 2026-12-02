@@ -8,7 +8,7 @@ export function ArticleCard({ article, featured = false }: { article: Article; f
   const articleHref = `${import.meta.env.BASE_URL}articles/${article.slug}.html`;
   return (
     <a href={articleHref} className={`article-card ${featured ? "article-card--featured" : ""}`}>
-      <div className="article-image-wrap"><img src={article.image} alt="" className="article-image" loading="lazy" /></div>
+      <div className="article-image-wrap"><img src={article.image} alt="" className="article-image" loading="lazy" decoding="async" /></div>
       <div className="article-card-body">
         <div className="clinical-label"><i />{language === "ar" ? "تثقيفي · سياقي" : "Educational · Contextual"}</div>
         <div className="article-meta"><span>{text(article.category, language)}</span><span><Clock3 size={13} /> {text(article.readingTime, language)}</span></div>

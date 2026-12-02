@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const ADSENSE_CLIENT = "ca-pub-5656416032906373";
@@ -41,51 +41,89 @@ declare global {
 
 export function AdUnit({ variant = "top", label, className = "" }: AdUnitProps) {
   const { language } = useLanguage();
-  const isAr = language === "ar";
-  const defaultLabel = label || (isAr ? "إعلان" : "Advertisement");
-
+  const defaultLabel = label || (language === "ar" ? "إعلان" : "Advertisement");
   const pushed = useRef(false);
   const insRef = useRef<HTMLModElement>(null);
-  const [isUnfilled, setIsUnfilled] = useState(false);
-
   const config = ADSENSE_SLOTS[variant] || ADSENSE_SLOTS.bottom;
 
   useEffect(() => {
-    if (!insRef.current) return;
+    const ins = insRef.current;
+    const container = ins?.parentElement;
+    const wrapper = ins?.closest(".ad-wrap");
+    if (!ins || !container) return;
 
-    // MutationObserver to detect when AdSense sets data-ad-status="unfilled" or modifies the container
-    const observer = new MutationObserver(() => {
-      const ins = insRef.current;
-      if (!ins) return;
+    let firstFrame = 0;
+    let secondFrame = 0;
 
-      const status = ins.getAttribute("data-ad-status");
-      if (status === "unfilled") {
-        setIsUnfilled(true);
-      }
-    });
+    const cancelPendingFrames = () => {
+      if (firstFrame) window.cancelAnimationFrame(firstFrame);
+      if (secondFrame) window.cancelAnimationFrame(secondFrame);
+      firstFrame = 0;
+      secondFrame = 0;
+    };
 
-    observer.observe(insRef.current, {
+    // AdSense must not be asked to measure a hidden or zero-width slot.
+    // Two animation frames ensure the container width has settled after layout.
+    const schedulePush = () => {
+      if (pushed.current) return;
+      cancelPendingFrames();
+
+      firstFrame = window.requestAnimationFrame(() => {
+        const firstWidth = container.clientWidth;
+        secondFrame = window.requestAnimationFrame(() => {
+          const currentWidth = container.clientWidth;
+          const insWidth = ins.getBoundingClientRect().width;
+          const style = window.getComputedStyle(container);
+          const visible =
+            ins.isConnected &&
+            ins.getClientRects().length > 0 &&
+            style.display !== "none" &&
+            style.visibility !== "hidden";
+
+          if (
+            pushed.current ||
+            !visible ||
+            firstWidth < 120 ||
+            currentWidth < 120 ||
+            insWidth < 120 ||
+            Math.abs(currentWidth - firstWidth) > 1
+          ) {
+            return;
+          }
+
+          try {
+            (window.adsbygoogle = window.adsbygoogle || []).push({});
+            pushed.current = true;
+          } catch {
+            // Keep the slot eligible for a later resize/reveal retry.
+          }
+        });
+      });
+    };
+
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(schedulePush)
+        : undefined;
+    resizeObserver?.observe(container);
+    if (wrapper) resizeObserver?.observe(wrapper);
+
+    const mutationObserver = new MutationObserver(schedulePush);
+    mutationObserver.observe(wrapper || container, {
       attributes: true,
-      attributeFilter: ["data-ad-status"],
+      attributeFilter: ["class", "style"],
     });
 
-    if (!pushed.current) {
-      try {
-        (window.adsbygoogle = window.adsbygoogle || []).push({});
-        pushed.current = true;
-      } catch {
-        // Ad blockers or script failure - do not break page
-      }
-    }
+    window.addEventListener("resize", schedulePush, { passive: true });
+    schedulePush();
 
     return () => {
-      observer.disconnect();
+      cancelPendingFrames();
+      resizeObserver?.disconnect();
+      mutationObserver.disconnect();
+      window.removeEventListener("resize", schedulePush);
     };
   }, []);
-
-  if (isUnfilled) {
-    return null;
-  }
 
   return (
     <aside
